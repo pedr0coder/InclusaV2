@@ -72,9 +72,9 @@ export default function DemoMapa() {
     setPasso(-1);
     const pontos = encontrada.paradas.map((p) => LOCAIS[p]);
     camadaRef.current.clearLayers();
-    L.polyline(pontos, { color: "#0b6e4f", weight: 6 }).addTo(camadaRef.current);
+    L.polyline(pontos, { color: "#8b5cf6", weight: 6 }).addTo(camadaRef.current);
     encontrada.paradas.forEach((p, i) => {
-      L.circleMarker(LOCAIS[p], { radius: 9, color: "#fff", weight: 2, fillColor: "#0b6e4f", fillOpacity: 1 })
+      L.circleMarker(LOCAIS[p], { radius: 9, color: "#fff", weight: 2, fillColor: "#8b5cf6", fillOpacity: 1 })
         .bindPopup(`${i + 1}. ${p}`)
         .addTo(camadaRef.current);
     });
@@ -127,56 +127,56 @@ export default function DemoMapa() {
   }
 
   return (
-    <section id="demo" className="py-32 bg-[#f4f1e8] relative" aria-label="Demonstração do mapa e das rotas">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-[#14201a] mb-4">Experimente a ideia</h2>
-        <p className="text-[#3d4a43] mb-2 max-w-3xl">
+    <section id="demo" className="demo-secao" aria-label="Demonstração do mapa e das rotas">
+      <div className="secao">
+        <h2 >Experimente a ideia</h2>
+        <p className="secao-sub">
           Demonstração simulada, sem login, com localização fingida em Sorocaba. As rotas são fictícias, feitas para
           mostrar como o aplicativo guia a pessoa com mapa, voz e notificações.
         </p>
-        <div className="grid md:grid-cols-2 gap-4 my-8">
-          <label className="text-[#14201a]">
+        <div className="demo-campos">
+          <label >
             De onde você sai
             <input
               aria-label="Origem"
               value={origem}
               onChange={(e) => setOrigem(e.target.value)}
-              className="mt-2 w-full rounded-lg bg-white border border-[#14201a] text-[#14201a] px-4 py-3"
+              
             />
           </label>
-          <label className="text-[#14201a]">
+          <label >
             Para onde você quer ir
             <input
               aria-label="Destino"
               value={destino}
               onChange={(e) => setDestino(e.target.value)}
-              className="mt-2 w-full rounded-lg bg-white border border-[#14201a] text-[#14201a] px-4 py-3"
+              
             />
           </label>
         </div>
-        <div className="flex flex-wrap gap-3 mb-8">
-          <button onClick={buscar} className="rounded-lg bg-[#0b6e4f] hover:bg-[#095c42] text-white text-[#14201a] font-semibold px-6 py-3" aria-label="Buscar rota de ônibus">
+        <div className="demo-botoes">
+          <button onClick={buscar} className="demo-buscar" aria-label="Buscar rota de ônibus">
             Buscar rota
           </button>
-          <button onClick={ouvir} className="rounded-lg bg-[#14201a] hover:bg-black text-white text-[#14201a] font-semibold px-6 py-3" aria-label="Falar o destino por voz">
+          <button onClick={ouvir}  aria-label="Falar o destino por voz">
             Falar destino
           </button>
-          <button onClick={simular} disabled={!rota} className="rounded-lg bg-[#f2b705] hover:bg-[#d9a404] disabled:opacity-40 text-[#14201a] font-semibold px-6 py-3" aria-label="Simular a viagem com notificações e voz">
+          <button onClick={simular} disabled={!rota}  aria-label="Simular a viagem com notificações e voz">
             Simular viagem
           </button>
         </div>
-        <div id="mapa-demo" style={{ height: 420, borderRadius: 16 }} role="img" aria-label="Mapa de Sorocaba com o trajeto da rota desenhado" />
+        <div id="mapa-demo" role="img" aria-label="Mapa de Sorocaba com o trajeto da rota desenhado" />
         {aviso && (
-          <p aria-live="polite" className="mt-6 rounded-lg bg-white border-2 border-[#0b6e4f] text-[#14201a] px-5 py-4">
+          <p aria-live="polite" className="demo-aviso">
             {aviso}
           </p>
         )}
         {rota && (
-          <ol className="mt-8 space-y-3" aria-label="Passo a passo da rota">
+          <ol className="demo-passos" aria-label="Passo a passo da rota">
             {rota.paradas.map((p, i) => (
               <li
                 key={p}
-                className={`rounded-lg px-5 py-3 text-[#14201a] ${i === passo ? "bg-[#0b6e4f] text-white" : "bg-white border border-[#c9c2ae]"}`}
+                className={i === passo ? "atual" : ""}
               >
                 {i + 1}. {p}
                 {i === 0 ? `, embarque no ${rota.onibus}` : ""}
