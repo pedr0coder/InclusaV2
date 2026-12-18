@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import L from "leaflet";
+import { LoaderCircle, Mic, Play, Route, Square } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
 // Demonstração: lugares e trajeto geográfico reais via OpenStreetMap.
@@ -306,6 +307,8 @@ export default function DemoMapa() {
   const [aviso, setAviso] = useState("");
   const [carregando, setCarregando] = useState(false);
   const [localizando, setLocalizando] = useState(false);
+  const [ouvindo, setOuvindo] = useState(false);
+  const [simulando, setSimulando] = useState(false);
   const mapaRef = useRef(null);
   const camadaRef = useRef(null);
   const simulacaoRef = useRef(0);
@@ -382,6 +385,7 @@ export default function DemoMapa() {
 
   async function buscar(simularDepois = false) {
     simulacaoRef.current += 1;
+    setSimulando(false);
     pararFala();
     setCarregando(true);
     setPasso(-1);
@@ -432,9 +436,17 @@ export default function DemoMapa() {
     }
   }
 
+  function pararSimulacao() {
+    simulacaoRef.current += 1;
+    setSimulando(false);
+    pararFala();
+    setAviso("Simulação parada. Toque em Simular viagem para ouvir de novo, do começo.");
+  }
+
   async function simular(dados = rota) {
     if (!dados) { await buscar(true); return; }
     const minha = ++simulacaoRef.current;
+    setSimulando(true);
     pararFala();
     const falas = [];
     if (dados.caminhada && dados.embarque) {
@@ -454,6 +466,7 @@ export default function DemoMapa() {
       if (simulacaoRef.current !== minha) return;
       await new Promise((r) => setTimeout(r, 900));
     }
+    if (simulacaoRef.current === minha) setSimulando(false);
   }
 
   function usarLocalizacao() {
@@ -462,6 +475,7 @@ export default function DemoMapa() {
       return;
     }
     simulacaoRef.current += 1;
+    setSimulando(false);
     pararFala();
     setLocalizando(true);
     setRota(null);
@@ -572,13 +586,15 @@ export default function DemoMapa() {
     pararFala();
     const rec = new Rec();
     rec.lang = "pt-BR";
+    rec.onstart = () => setOuvindo(true);
+    rec.onend = () => setOuvindo(false);
     rec.onresult = (e) => {
       const dito = e.results[0][0].transcript;
       setDestino(null);
       setDestinoTexto(dito);
       setAviso(`Ouvi: "${dito}". Toque em Simular viagem que eu levo você ao destino principal, ou escolha uma sugestão da lista.`);
     };
-    rec.onerror = () => setAviso("Não consegui ouvir. Tente de novo ou digite o destino.");
+    rec.onerror = () => { setOuvindo(false); setAviso("Não consegui ouvir. Tente de novo ou digite o destino."); };
     rec.start();
     setAviso("Ouvindo. Diga para onde você quer ir, por exemplo: rodoviária de São Paulo, Campinas ou Joinville.");
   }
@@ -653,12 +669,37 @@ export default function DemoMapa() {
                 ))}
               </div>
               <div className="demo-botoes">
-                <button type="submit" className="demo-buscar" disabled={carregando || localizando} aria-label="Buscar rota">
-                  {carregando ? "Buscando..." : "Buscar rota"}
+                <button type="submit" className="demo-buscar" disabled={carregando || localizando} aria-busy={carregando} aria-label="Buscar rota e mostrar o caminho no mapa">
+                  <span className="demo-botao-icone" aria-hidden="true">
+                    {carregando ? <LoaderCircle className="demo-girando" size={22} strokeWidth={2.2} /> : <Route size={22} strokeWidth={2.2} />}
+                  </span>
+                  <span className="demo-botao-texto">
+                    <strong>{carregando ? "Buscando a rota..." : "Buscar rota"}</strong>
+                    <small>Mostra o caminho no mapa</small>
+                  </span>
                 </button>
-                <button type="button" onClick={ouvir} aria-label="Falar o destino por voz">Falar destino</button>
-                <button type="button" onClick={() => (rota && destino ? simular() : buscar(true))} disabled={carregando || localizando} aria-label="Simular a viagem com notificações e voz">
-                  Simular viagem
+                <button type="button" className={`demo-voz${ouvindo ? " ouvindo" : ""}`} onClick={ouvir} disabled={ouvindo} aria-pressed={ouvindo} aria-label="Falar o destino por voz">
+                  <span className="demo-botao-icone" aria-hidden="true"><Mic size={20} strokeWidth={2.2} /></span>
+                  <span className="demo-botao-texto">
+                    <strong>{ouvindo ? "Ouvindo..." : "Falar destino"}</strong>
+                    <small>{ouvindo ? "Diga a cidade agora" : "Diga a cidade"}</small>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`demo-simular${simulando ? " simulando" : ""}`}
+                  onClick={() => (simulando ? pararSimulacao() : rota && destino ? simular() : buscar(true))}
+                  disabled={carregando || localizando}
+                  aria-pressed={simulando}
+                  aria-label={simulando ? "Parar a simulação da viagem" : "Simular a viagem com avisos por voz"}
+                >
+                  <span className="demo-botao-icone" aria-hidden="true">
+                    {simulando ? <Square size={18} strokeWidth={2.2} fill="currentColor" /> : <Play size={20} strokeWidth={2.2} fill="currentColor" />}
+                  </span>
+                  <span className="demo-botao-texto">
+                    <strong>{simulando ? "Parar simulação" : "Simular viagem"}</strong>
+                    <small>{simulando ? "Avisos por voz tocando" : "Avisos por voz"}</small>
+                  </span>
                 </button>
               </div>
             </form>
