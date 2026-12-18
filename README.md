@@ -19,6 +19,7 @@ Na seção Experimente a ideia do site, dentro de um celular no desktop e em tel
 - Botão de localização com a posição real do navegador, cidade e bairro no campo, margem de precisão mostrada quando a leitura é aproximada.
 - Rota com trecho a pé pontilhado até o embarque e trajeto viário pelo OSRM, mapa Leaflet e OpenStreetMap.
 - Favoritos de um toque, passo a passo da viagem e simulação com voz em português em fila, cada aviso termina antes do próximo começar.
+- Ações com hierarquia clara e ícone com rótulo: Buscar rota em destaque mostra o caminho no mapa, Falar destino ouve a cidade e Simular viagem reproduz os avisos por voz, com estado de ouvindo e botão de parar a simulação.
 
 ![Mapa com rota na demonstração](docs/screenshots/mapa-rota.png)
 
