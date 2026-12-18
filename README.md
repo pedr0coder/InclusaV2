@@ -1,66 +1,61 @@
-# 🚀 Inclusa Vision — Mobilidade sem Barreiras
+# Inclusa Vision
 
-[![Acessar Site Oficial](https://img.shields.io/badge/Acessar_Site_Oficial-8B5CF6?style=for-the-badge&logo=google-chrome&logoColor=white)](https://inclusavision.com.br)
+Acessibilidade no transporte público para pessoas com deficiência visual. Site e demonstração publicados em [inclusavision.com.br](https://inclusavision.com.br), sem login.
 
-Este projeto é uma solução tecnológica focada em acessibilidade real no transporte público. O Inclusa Vision atua como um guia autônomo, integrando radiofrequência (RF) e comunicação NFC para oferecer navegação independente, feedback sonoro em tempo real e resposta tátil a pessoas com deficiência visual.
+![Página inicial do Inclusa Vision](docs/screenshots/inicio.png)
 
----
+## O problema
 
-### 📊 Stack Tecnológica & Status da Aplicação
+Quem não enxerga o ônibus depende de outras pessoas para saber qual linha está chegando, onde embarcar e onde descer. Painel e letreiro são informação visual. O Inclusa Vision coloca essa informação em voz: o celular percebe o ônibus chegando, fala qual linha é, acompanha a viagem parada a parada e avisa a hora de descer.
 
-![Status da Aplicação](https://img.shields.io/badge/Status-Em_Produ%C3%A7%C3%A3o-32D74B?style=for-the-badge)
-![React](https://img.shields.io/badge/React-18.x-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.x-0055FF?style=for-the-badge&logo=framer&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
+## Demonstração que funciona hoje
 
----
+Na seção Experimente a ideia do site, dentro de um celular no desktop e em tela cheia no mobile:
 
-# 💡 Arquitetura & Conceitos de Engenharia
+![Demonstração dentro do celular no desktop](docs/screenshots/demonstracao-celular.png)
 
-O sistema foi arquitetado combinando design inclusivo de alto nível com tecnologias de processamento local, garantindo que o usuário nunca fique desamparado por falta de conexão.
+- Autocomplete real de origem e destino com lugares do OpenStreetMap, via Photon, com teclado e listbox acessível.
+- Destino falado ou digitado por cidade, por exemplo rodoviária de São Paulo, com opções reais como Tietê, Barra Funda e Jabaquara. Simular sem escolher sugestão leva à rodoviária principal da cidade.
+- Botão de localização com a posição real do navegador, cidade e bairro no campo, margem de precisão mostrada quando a leitura é aproximada.
+- Rota com trecho a pé pontilhado até o embarque e trajeto viário pelo OSRM, mapa Leaflet e OpenStreetMap.
+- Favoritos de um toque, passo a passo da viagem e simulação com voz em português em fila, cada aviso termina antes do próximo começar.
 
-- **Acessibilidade Nativa (WCAG 2.1 AA):** Interface desenvolvida especificamente para ser lida por sistemas como VoiceOver e TalkBack, com áreas de toque ampliadas e alto contraste.
-- **Processamento Edge (Offline-first):** Algoritmos de decisão executam diretamente no dispositivo do usuário, eliminando a dependência de um servidor central e garantindo resposta imediata.
-- **Integração Hardware/Software:** Comunicação direta com transmissores de Radiofrequência (433 MHz) nas paradas e Tags NFC (ISO 14443) nos veículos.
-- **UI/UX Coreográfica:** Utilização do `framer-motion` para criar feedbacks visuais fluidos e animações baseadas em scroll (Parallax) que não prejudicam a performance.
-- **Deploy Contínuo (CI/CD):** Pipeline automatizada com GitHub Actions para publicações diretas na nuvem.
+![Mapa com rota na demonstração](docs/screenshots/mapa-rota.png)
 
----
+Linha e horário do ônibus na demonstração são estimativa rotulada, não dado real de transporte. Lugares e trajeto são reais.
 
-# 📋 Funcionalidades Principais
+| Desktop | Mobile |
+| --- | --- |
+| ![Demonstração no desktop](docs/screenshots/demonstracao-celular.png) | ![Demonstração no mobile](docs/screenshots/mobile-demonstracao.png) |
 
-## 📍 Rastreamento e Rede RF Local
-Posicionamento em tempo real através da rede de transportes. Transmissores nas paradas formam uma rede de baixo consumo garantindo operação contínua mesmo em zonas "cegas" de operadoras móveis.
+## Estado do projeto, sem exagero
 
----
+| Parte | Estado |
+| --- | --- |
+| Site e demonstração com mapa, busca, voz e localização | Pronto e publicado |
+| API Node.js, Express, MySQL e JWT, com testes automatizados e CI | Pronto, em [inclusa-vision-api](https://github.com/pedr0coder/inclusa-vision-api) |
+| Aplicativo Flutter | Protótipo, em [Inclusa-Vision-APP](https://github.com/pedr0coder/Inclusa-Vision-APP) |
+| Detecção do ônibus por radiofrequência | Visão futura, ainda não construída |
+| Validação com usuários com deficiência visual | Próximo passo, ainda não feita |
 
-## 🔊 Feedback Sonoro & Tátil
-- **Áudio:** Síntese de voz ativa notifica a chegada de veículos, número de paradas e alertas de rota.
-- **Háptico:** Padrões de vibração codificados comunicam informações críticas (ex: pulsos curtos para aproximação, pulsos longos confirmando embarque).
+## Stack
 
----
+React 19, Vite 8, Tailwind CSS 4, Leaflet, Framer Motion e Lucide React. Busca de lugares com Photon, rotas com OSRM e mapa OpenStreetMap, todos gratuitos e sem chave. Deploy no GitHub Pages via GitHub Actions a cada push na main.
 
-## 🛜 Leitura NFC Instantânea
-Ao encostar o smartphone nas tags dos veículos ou estações, o sistema captura o ID da linha, destino final e lotação sem necessidade de internet.
+Acessibilidade do site: alto contraste, foco visível, skip link, aria-live nos avisos da demonstração, áreas de toque de 44px e prefers-reduced-motion respeitado nas animações.
 
----
+## Como rodar
 
-# 📂 Estrutura do Projeto
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
+```
 
-```text
-InclusaV2/
-├── public/                      # Assets estáticos globais (favicons, imagens otimizadas)
-│   ├── app.png                  # Mockup da interface
-│   └── logo-inclusav.png        # Identidade visual
-│
-├── src/                         # Código-fonte principal
-│   ├── assets/                  # Ícones em SVG e assets vetoriais
-│   ├── App.jsx                  # Componentização principal e seções da Landing Page
-│   ├── main.jsx                 # Ponto de entrada do React
-│   └── index.css                # Configurações globais do Tailwind
-│
-├── .github/workflows/           # Automação de deploy (GitHub Actions)
-├── tailwind.config.js           # Diretrizes de estilização
-└── vite.config.js               # Configurações de build e roteamento
+## Links
+
+- Site: https://inclusavision.com.br
+- Aplicativo: https://github.com/pedr0coder/Inclusa-Vision-APP
+- API: https://github.com/pedr0coder/inclusa-vision-api
+- Autor: Pedro Cortez Missão, https://github.com/pedr0coder
